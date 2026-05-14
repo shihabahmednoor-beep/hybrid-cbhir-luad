@@ -1,0 +1,11 @@
+{
+  "model": "densenet121",
+  "accuracy": 94.83286908077994,
+  "balanced_accuracy": 0.9229765891282279,
+  "f1_macro": 0.9262767674494354,
+  "f1_weighted": 0.9461449499477844,
+  "train_time_min": 165.21126231749852,
+  "best_val_acc": 94.83286908077994,
+  "train_size": 10800,
+  "val_size": 7180
+}

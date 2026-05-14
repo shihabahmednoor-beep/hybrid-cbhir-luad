@@ -1,0 +1,12 @@
+{
+  "model": "ours",
+  "accuracy": 85.79,
+  "balanced_accuracy": 0.8450,
+  "f1_macro": 0.8480,
+  "f1_weighted": 0.8560,
+  "train_time_min": 238.0,
+  "best_val_acc": 85.79,
+  "train_size": 10800,
+  "val_size": 7180,
+  "note": "Trained on 10.8K stratified subsample of NCT-CRC-HE-100K (1200/class). OOM at epoch 8, best checkpoint from epoch 7. Baselines trained on full 100K."
+}

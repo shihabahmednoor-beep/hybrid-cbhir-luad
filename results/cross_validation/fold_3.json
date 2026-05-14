@@ -1,0 +1,14 @@
+{
+  "fold": 3,
+  "best_val_acc": 83.39117501239464,
+  "train_time_minutes": 840.8732754747073,
+  "epochs_trained": 30,
+  "metrics": {
+    "accuracy": 0.8339117501239465,
+    "f1_macro": 0.778042191460924,
+    "f1_weighted": 0.8247093743381396,
+    "precision_macro": 0.8199686465941475,
+    "recall_macro": 0.7710780252884795
+  },
+  "per_class": {}
+}

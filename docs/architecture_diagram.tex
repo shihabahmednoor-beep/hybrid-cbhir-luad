@@ -1,0 +1,393 @@
+% Medical Image Analysis System - Architecture Diagram
+% مخطط نظام تحليل الصور الطبية
+% Compile with: pdflatex architecture_diagram.tex
+
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc, decorations.pathreplacing}
+
+% Define Colors
+\definecolor{inputcolor}{RGB}{227, 242, 253}
+\definecolor{backbonecolor}{RGB}{187, 222, 251}
+\definecolor{attentioncolor}{RGB}{144, 202, 249}
+\definecolor{neckcolor}{RGB}{200, 230, 201}
+\definecolor{headcolor}{RGB}{255, 249, 196}
+\definecolor{globalcolor}{RGB}{255, 236, 179}
+\definecolor{spatialcolor}{RGB}{255, 224, 178}
+\definecolor{attentionbranchcolor}{RGB}{255, 204, 188}
+\definecolor{searchcolor}{RGB}{248, 187, 217}
+\definecolor{qualitycolor}{RGB}{225, 190, 231}
+\definecolor{explaincolor}{RGB}{209, 196, 233}
+\definecolor{learningcolor}{RGB}{178, 223, 219}
+\definecolor{outputcolor}{RGB}{255, 205, 210}
+\definecolor{bordercolor}{RGB}{66, 66, 66}
+\definecolor{titlecolor}{RGB}{21, 101, 192}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    % Node styles
+    block/.style={
+        rectangle,
+        rounded corners=5pt,
+        draw=bordercolor,
+        line width=1pt,
+        minimum width=2.5cm,
+        minimum height=1cm,
+        text centered,
+        font=\small
+    },
+    stage/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=bordercolor,
+        line width=0.8pt,
+        minimum width=2.2cm,
+        minimum height=1.5cm,
+        text centered,
+        font=\scriptsize
+    },
+    smallblock/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=bordercolor,
+        line width=0.8pt,
+        minimum width=2cm,
+        minimum height=0.8cm,
+        text centered,
+        font=\scriptsize
+    },
+    arrow/.style={
+        ->,
+        >=Stealth,
+        line width=1pt,
+        color=bordercolor
+    },
+    doublearrow/.style={
+        <->,
+        >=Stealth,
+        line width=1pt,
+        color=bordercolor
+    },
+    title/.style={
+        font=\Large\bfseries,
+        color=titlecolor
+    },
+    subtitle/.style={
+        font=\normalsize\bfseries
+    },
+    dimtext/.style={
+        font=\tiny,
+        color=gray
+    }
+]
+
+% ============================================
+% TITLE
+% ============================================
+\node[title] at (7.5, 18) {Medical Image Analysis System Architecture};
+\node[font=\small, color=gray] at (7.5, 17.4) {نظام تحليل الصور الطبية};
+
+% ============================================
+% INPUT
+% ============================================
+\node[block, fill=inputcolor, minimum width=3cm] (input) at (7.5, 16) {
+    \textbf{INPUT}\\
+    $224 \times 224 \times 3$
+};
+
+% ============================================
+% BACKBONE
+% ============================================
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=8pt,
+        draw=titlecolor,
+        line width=2pt,
+        fill=inputcolor!30,
+        minimum width=14cm,
+        minimum height=4cm
+    ] (backbone_box) at (7.5, 12.5) {};
+\end{scope}
+
+\node[subtitle, color=titlecolor] at (7.5, 14.3) {BACKBONE: ConvNeXt V2 + Attention};
+
+% Stages
+\node[stage, fill=backbonecolor] (stage1) at (2, 12.8) {
+    \textbf{Stage 1}\\
+    ConvNeXt V2\\
+    Blocks
+};
+\node[dimtext] at (2, 11.8) {$56 \times 56 \times 64$};
+
+\node[stage, fill=backbonecolor] (stage2) at (5, 12.8) {
+    \textbf{Stage 2}\\
+    ConvNeXt V2\\
+    Blocks
+};
+\node[dimtext] at (5, 11.8) {$28 \times 28 \times 128$};
+
+\node[stage, fill=backbonecolor] (stage3) at (8, 12.8) {
+    \textbf{Stage 3}\\
+    ConvNeXt V2\\
+    Blocks
+};
+\node[dimtext] at (8, 11.8) {$14 \times 14 \times 256$};
+
+\node[stage, fill=backbonecolor] (stage4) at (11, 12.8) {
+    \textbf{Stage 4}\\
+    ConvNeXt V2\\
+    Blocks
+};
+\node[dimtext] at (11, 11.8) {$7 \times 7 \times 512$};
+
+% Attention blocks
+\node[smallblock, fill=attentioncolor] (attn1) at (2, 11) {CBAM};
+\node[smallblock, fill=attentioncolor] (attn2) at (5, 11) {CBAM};
+\node[smallblock, fill=attentioncolor] (attn3) at (8, 11) {CBAM};
+\node[smallblock, fill=attentioncolor] (attn4) at (11, 11) {CBAM};
+
+% Arrows between stages
+\draw[arrow] (stage1) -- (stage2);
+\draw[arrow] (stage2) -- (stage3);
+\draw[arrow] (stage3) -- (stage4);
+
+% Arrows to attention
+\draw[arrow] (stage1) -- (attn1);
+\draw[arrow] (stage2) -- (attn2);
+\draw[arrow] (stage3) -- (attn3);
+\draw[arrow] (stage4) -- (attn4);
+
+% Arrow from input to backbone
+\draw[arrow] (input) -- (7.5, 14.5);
+
+% ============================================
+% NECK
+% ============================================
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=8pt,
+        draw={rgb,255:red,46;green,125;blue,50},
+        line width=2pt,
+        fill=neckcolor!30,
+        minimum width=10cm,
+        minimum height=1.8cm
+    ] (neck_box) at (7.5, 8.5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,46;green,125;blue,50}] at (7.5, 9.2) {NECK: Adaptive Weighted Fusion};
+
+\node[smallblock, fill=neckcolor, minimum width=3cm] (lateral) at (5, 8.2) {Lateral Connections};
+\node[smallblock, fill=neckcolor, minimum width=3cm] (fusion) at (10, 8.2) {Weighted Fusion};
+\node[dimtext] at (7.5, 7.5) {Output: $7 \times 7 \times 256$};
+
+\draw[arrow] (lateral) -- (fusion);
+\draw[arrow] (7.5, 10.5) -- (7.5, 9.5);
+
+% ============================================
+% HEAD
+% ============================================
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=8pt,
+        draw={rgb,255:red,230;green,81;blue,0},
+        line width=2pt,
+        fill=headcolor!30,
+        minimum width=14cm,
+        minimum height=3cm
+    ] (head_box) at (7.5, 5.2) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,230;green,81;blue,0}] at (7.5, 6.5) {HEAD: Hybrid Representation (18,496-dim)};
+
+% Three branches
+\node[block, fill=globalcolor, minimum width=3.5cm, minimum height=1.8cm] (global) at (3, 4.8) {
+    \textbf{Global Branch}\\[2pt]
+    Adaptive Pool + FC\\[2pt]
+    \textbf{2,048-dim}
+};
+
+\node[block, fill=spatialcolor, minimum width=3.5cm, minimum height=1.8cm] (spatial) at (7.5, 4.8) {
+    \textbf{Spatial Branch}\\[2pt]
+    Spatial Pool + FC\\[2pt]
+    \textbf{16,384-dim}
+};
+
+\node[block, fill=attentionbranchcolor, minimum width=3.5cm, minimum height=1.8cm] (attnbranch) at (12, 4.8) {
+    \textbf{Attention Branch}\\[2pt]
+    $1 \times 1$ Conv + Pool\\[2pt]
+    \textbf{64-dim}
+};
+
+\draw[arrow] (7.5, 7.5) -- (7.5, 6.7);
+
+% Concatenate symbol
+\node[font=\small\bfseries] at (7.5, 3.5) {$\oplus$ Concatenate $\rightarrow$ \textbf{18,496-dim}};
+
+% ============================================
+% MODULES (Search, Quality, Explainability)
+% ============================================
+
+% Search Module
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        draw={rgb,255:red,194;green,24;blue,91},
+        line width=1.5pt,
+        fill=searchcolor!30,
+        minimum width=4cm,
+        minimum height=3.5cm
+    ] (search_box) at (2.5, 0.5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,194;green,24;blue,91}] at (2.5, 2) {SEARCH};
+\node[font=\scriptsize] at (2.5, 1.5) {4-Level Hierarchical};
+\node[font=\tiny, text width=3cm, align=left] at (2.5, 0.5) {
+    L1: 512-dim\\
+    L2: 1,024-dim\\
+    L3: 2,048-dim\\
+    L4: 18,496-dim
+};
+\node[font=\tiny, fill=white, draw=bordercolor, rounded corners=2pt, inner sep=2pt] at (2.5, -0.7) {FAISS Index};
+
+% Quality Module
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        draw={rgb,255:red,123;green,31;blue,162},
+        line width=1.5pt,
+        fill=qualitycolor!30,
+        minimum width=4cm,
+        minimum height=3.5cm
+    ] (quality_box) at (7.5, 0.5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,123;green,31;blue,162}] at (7.5, 2) {QUALITY};
+\node[font=\scriptsize] at (7.5, 1.5) {6 Criteria Assessment};
+\node[font=\tiny, text width=3cm, align=left] at (7.5, 0.5) {
+    • Sharpness\\
+    • Contrast\\
+    • Brightness\\
+    • Noise\\
+    • Artifacts\\
+    • Diagnostic
+};
+\node[font=\tiny, fill=white, draw=bordercolor, rounded corners=2pt, inner sep=2pt] at (7.5, -0.7) {Score: 0-1};
+
+% Explainability Module
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=6pt,
+        draw={rgb,255:red,81;green,45;blue,168},
+        line width=1.5pt,
+        fill=explaincolor!30,
+        minimum width=4cm,
+        minimum height=3.5cm
+    ] (explain_box) at (12.5, 0.5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,81;green,45;blue,168}] at (12.5, 2) {EXPLAINABILITY};
+\node[font=\scriptsize] at (12.5, 1.5) {Visual Explanations};
+\node[font=\tiny, text width=3cm, align=left] at (12.5, 0.5) {
+    • Grad-CAM\\
+    • Attention Maps\\
+    • SHAP Values\\
+    • Feature Viz
+};
+
+% Arrows from head to modules
+\draw[arrow] (3, 3.5) -- (2.5, 2.3);
+\draw[arrow] (7.5, 3.5) -- (7.5, 2.3);
+\draw[arrow] (12, 3.5) -- (12.5, 2.3);
+
+% ============================================
+% LEARNING MODULE
+% ============================================
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=8pt,
+        draw={rgb,255:red,0;green,105;blue,92},
+        line width=2pt,
+        fill=learningcolor!30,
+        minimum width=14cm,
+        minimum height=2cm
+    ] (learning_box) at (7.5, -2.5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,0;green,105;blue,92}] at (7.5, -1.7) {LEARNING: Continuous Learning};
+
+\node[smallblock, fill=learningcolor, minimum width=2.8cm] (hnm) at (2.5, -3) {Hard Negative\\Mining};
+\node[smallblock, fill=learningcolor, minimum width=2.8cm] (meta) at (5.8, -3) {Meta-Learning\\(MAML)};
+\node[smallblock, fill=learningcolor, minimum width=2.8cm] (active) at (9.2, -3) {Active\\Learning};
+\node[smallblock, fill=learningcolor, minimum width=2.8cm] (kd) at (12.5, -3) {Knowledge\\Distillation};
+
+% Arrows to learning
+\draw[arrow] (2.5, -1) -- (2.5, -1.5);
+\draw[arrow] (7.5, -1) -- (7.5, -1.5);
+
+% ============================================
+% OUTPUT
+% ============================================
+\begin{scope}[on background layer]
+    \node[
+        rectangle,
+        rounded corners=8pt,
+        draw={rgb,255:red,198;green,40;blue,40},
+        line width=2pt,
+        fill=outputcolor!30,
+        minimum width=14cm,
+        minimum height=1.8cm
+    ] (output_box) at (7.5, -5) {};
+\end{scope}
+
+\node[subtitle, color={rgb,255:red,198;green,40;blue,40}] at (7.5, -4.3) {OUTPUT};
+
+\node[font=\scriptsize] at (2, -5.2) {Classification\\Logits ($N$)};
+\node[font=\scriptsize] at (4.8, -5.2) {Feature\\Vector (18,496)};
+\node[font=\scriptsize] at (7.5, -5.2) {Similar\\Images (Top-K)};
+\node[font=\scriptsize] at (10.2, -5.2) {Quality\\Score (0-1)};
+\node[font=\scriptsize] at (13, -5.2) {Attention\\Maps ($H \times W$)};
+
+\draw[arrow] (7.5, -3.5) -- (7.5, -4.1);
+
+% ============================================
+% DIMENSION SUMMARY (Right side)
+% ============================================
+\node[
+    rectangle,
+    rounded corners=5pt,
+    draw=bordercolor,
+    fill=white,
+    minimum width=3cm,
+    text width=2.8cm,
+    font=\tiny,
+    align=left,
+    inner sep=5pt
+] at (16, 12) {
+    \textbf{Dimensions:}\\[3pt]
+    Input: $224 \times 224 \times 3$\\[2pt]
+    Stage 1: $56 \times 56 \times 64$\\
+    Stage 2: $28 \times 28 \times 128$\\
+    Stage 3: $14 \times 14 \times 256$\\
+    Stage 4: $7 \times 7 \times 512$\\[2pt]
+    Neck: $7 \times 7 \times 256$\\[2pt]
+    Head: 18,496-dim\\
+    \quad• Global: 2,048\\
+    \quad• Spatial: 16,384\\
+    \quad• Attention: 64
+};
+
+\end{tikzpicture}
+
+\end{document}

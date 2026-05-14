@@ -1,0 +1,11 @@
+{
+  "model": "efficientnet_b0",
+  "accuracy": 96.94986072423399,
+  "balanced_accuracy": 0.9539029180961681,
+  "f1_macro": 0.956948700246329,
+  "f1_weighted": 0.9687544649760925,
+  "train_time_min": 126.30121456384659,
+  "best_val_acc": 96.94986072423399,
+  "train_size": 100000,
+  "val_size": 7180
+}

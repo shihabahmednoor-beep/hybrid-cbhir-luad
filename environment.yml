@@ -1,0 +1,19 @@
+name: medical_v2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - scikit-learn
+  - pillow
+  - matplotlib
+  - seaborn
+  - tqdm
+  - pandas
+  - pip
+  - pip:
+    - opencv-python-headless>=4.5.0
+    - faiss-cpu>=1.7.0
+    - fvcore

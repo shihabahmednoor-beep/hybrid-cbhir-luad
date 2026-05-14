@@ -1,0 +1,35 @@
+{
+  "resnet50": {
+    "model": "resnet50",
+    "accuracy": 95.25069637883009,
+    "balanced_accuracy": 0.9321478876213517,
+    "f1_macro": 0.9317249945133637,
+    "f1_weighted": 0.9500605387348748,
+    "train_time_min": 85.12937169075012,
+    "best_val_acc": 95.25069637883009,
+    "train_size": 10800,
+    "val_size": 7180
+  },
+  "efficientnet_b0": {
+    "model": "efficientnet_b0",
+    "accuracy": 95.44568245125348,
+    "balanced_accuracy": 0.9308642151422889,
+    "f1_macro": 0.9336486489324507,
+    "f1_weighted": 0.9530114836603012,
+    "train_time_min": 99.2241359869639,
+    "best_val_acc": 95.44568245125348,
+    "train_size": 10800,
+    "val_size": 7180
+  },
+  "densenet121": {
+    "model": "densenet121",
+    "accuracy": 94.83286908077994,
+    "balanced_accuracy": 0.9229765891282279,
+    "f1_macro": 0.9262767674494354,
+    "f1_weighted": 0.9461449499477844,
+    "train_time_min": 165.21126231749852,
+    "best_val_acc": 94.83286908077994,
+    "train_size": 10800,
+    "val_size": 7180
+  }
+}

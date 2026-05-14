@@ -1,0 +1,18 @@
+{
+  "model": "resnet50",
+  "total_params": 24560196,
+  "feature_dim": 2048,
+  "best_val_acc": 90.18344075359445,
+  "train_time_minutes": 23.093368522326152,
+  "epochs_trained": 36,
+  "metrics": {
+    "accuracy": 0.9018344075359445,
+    "f1_macro": 0.8731959618450934,
+    "f1_weighted": 0.90045137019666,
+    "precision_macro": 0.8853758454597688,
+    "recall_macro": 0.8633883654930752,
+    "kappa": 0.0,
+    "mcc": 0.0
+  },
+  "per_class_f1": {}
+}

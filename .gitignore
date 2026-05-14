@@ -1,0 +1,53 @@
+# Datasets — must be downloaded separately
+data/WSSS4LUAD/
+data/NCT-CRC-HE/
+
+# Trained model weights (regenerate with the entry points)
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+
+# Generated outputs (lean JSONs only are tracked in results/)
+outputs/
+outputs_*/
+runs/
+wandb/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# LaTeX byproducts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.bbl
+paper/*.blg
+
+# Large temp files
+*.whl
+*.tar.gz
+*.zip
+*.rar

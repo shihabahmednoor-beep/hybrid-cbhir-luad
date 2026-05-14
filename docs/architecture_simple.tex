@@ -1,0 +1,157 @@
+% Medical Image Analysis - Simple Block Diagram
+% Compile with: pdflatex architecture_simple.tex
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% Colors
+\definecolor{inputbg}{RGB}{227, 242, 253}
+\definecolor{backbonebg}{RGB}{187, 222, 251}
+\definecolor{neckbg}{RGB}{200, 230, 201}
+\definecolor{headbg}{RGB}{255, 249, 196}
+\definecolor{searchbg}{RGB}{248, 187, 217}
+\definecolor{qualitybg}{RGB}{225, 190, 231}
+\definecolor{explainbg}{RGB}{209, 196, 233}
+\definecolor{learningbg}{RGB}{178, 223, 219}
+\definecolor{outputbg}{RGB}{255, 205, 210}
+\definecolor{mainblue}{RGB}{21, 101, 192}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    block/.style={
+        rectangle, rounded corners=4pt, draw=black!70, line width=1pt,
+        minimum width=4cm, minimum height=0.9cm, text centered, font=\small\bfseries
+    },
+    smallblock/.style={
+        rectangle, rounded corners=3pt, draw=black!60, line width=0.8pt,
+        minimum width=2.5cm, minimum height=0.7cm, text centered, font=\scriptsize
+    },
+    arrow/.style={->, >=Stealth, line width=1pt, black!70},
+    title/.style={font=\LARGE\bfseries, color=mainblue}
+]
+
+% Title
+\node[title] at (0, 11) {Medical Image Analysis System};
+\node[font=\small, color=gray] at (0, 10.4) {Architecture Overview};
+
+% INPUT
+\node[block, fill=inputbg] (input) at (0, 9) {INPUT: $224 \times 224 \times 3$};
+
+% BACKBONE
+\node[block, fill=backbonebg, minimum width=8cm, minimum height=1.5cm] (backbone) at (0, 7) {
+    \begin{tabular}{c}
+        \textbf{BACKBONE: ConvNeXt V2 + CBAM}\\[2pt]
+        {\scriptsize Stage1: 64ch $\rightarrow$ Stage2: 128ch $\rightarrow$ Stage3: 256ch $\rightarrow$ Stage4: 512ch}
+    \end{tabular}
+};
+
+% NECK
+\node[block, fill=neckbg, minimum width=6cm] (neck) at (0, 5) {
+    \begin{tabular}{c}
+        \textbf{NECK: Adaptive Weighted Fusion}\\
+        {\scriptsize Output: 256 channels}
+    \end{tabular}
+};
+
+% HEAD
+\node[block, fill=headbg, minimum width=9cm, minimum height=2cm] (head) at (0, 3) {
+    \begin{tabular}{c}
+        \textbf{HEAD: Hybrid Representation}\\[3pt]
+        {\scriptsize Global: 2,048-dim $\oplus$ Spatial: 16,384-dim $\oplus$ Attention: 64-dim}\\[2pt]
+        {\footnotesize \textbf{Total: 18,496-dim}}
+    \end{tabular}
+};
+
+% Modules row
+\node[smallblock, fill=searchbg] (search) at (-4, 0.5) {
+    \begin{tabular}{c}
+        \textbf{SEARCH}\\
+        {\tiny 4-Level FAISS}
+    \end{tabular}
+};
+
+\node[smallblock, fill=qualitybg] (quality) at (0, 0.5) {
+    \begin{tabular}{c}
+        \textbf{QUALITY}\\
+        {\tiny 6 Criteria}
+    \end{tabular}
+};
+
+\node[smallblock, fill=explainbg] (explain) at (4, 0.5) {
+    \begin{tabular}{c}
+        \textbf{EXPLAIN}\\
+        {\tiny Grad-CAM}
+    \end{tabular}
+};
+
+% LEARNING
+\node[block, fill=learningbg, minimum width=9cm] (learning) at (0, -1.2) {
+    \begin{tabular}{c}
+        \textbf{LEARNING: Continuous Learning}\\
+        {\scriptsize Hard Negative Mining | Meta-Learning | Active Learning}
+    \end{tabular}
+};
+
+% OUTPUT
+\node[block, fill=outputbg, minimum width=10cm, minimum height=1.2cm] (output) at (0, -3) {
+    \begin{tabular}{c}
+        \textbf{OUTPUT}\\[2pt]
+        {\scriptsize Logits | Features (18,496) | Similar Images | Quality | Attention Maps}
+    \end{tabular}
+};
+
+% Arrows
+\draw[arrow] (input) -- (backbone);
+\draw[arrow] (backbone) -- (neck);
+\draw[arrow] (neck) -- (head);
+\draw[arrow] (head.south) -- ++(0,-0.3) -| (search.north);
+\draw[arrow] (head.south) -- (quality.north);
+\draw[arrow] (head.south) -- ++(0,-0.3) -| (explain.north);
+\draw[arrow] (search.south) |- (learning.west);
+\draw[arrow] (quality.south) -- (learning.north);
+\draw[arrow] (explain.south) |- (learning.east);
+\draw[arrow] (learning) -- (output);
+
+% Dimension annotations
+\node[font=\tiny, color=gray, right] at (4.5, 7) {Multi-scale features};
+\node[font=\tiny, color=gray, right] at (3.5, 5) {$7 \times 7 \times 256$};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{1cm}
+
+% Feature dimensions table
+\begin{center}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Component} & \textbf{Dimension} & \textbf{Description} \\
+\hline
+Input & $224 \times 224 \times 3$ & RGB Image \\
+\hline
+Backbone Stage 1 & $56 \times 56 \times 64$ & ConvNeXt V2 + CBAM \\
+Backbone Stage 2 & $28 \times 28 \times 128$ & ConvNeXt V2 + CBAM \\
+Backbone Stage 3 & $14 \times 14 \times 256$ & ConvNeXt V2 + CBAM \\
+Backbone Stage 4 & $7 \times 7 \times 512$ & ConvNeXt V2 + CBAM \\
+\hline
+Neck Output & $7 \times 7 \times 256$ & Fused Features \\
+\hline
+Global Features & 2,048 & Semantic representation \\
+Spatial Features & 16,384 & Spatial layout \\
+Attention Features & 64 & Important regions \\
+\hline
+\textbf{Combined} & \textbf{18,496} & \textbf{Full representation} \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
